@@ -48,7 +48,9 @@ def convert(source: str, target: str, image_type: ImageTypes = ImageTypes.GRAYSC
         case ImageTypes.EMBER:
             cmap = "ember"
             img = ember.convert(data, source)
-            if img:
+            if img == 'None':
+                return 1
+            elif img:
                 json_data = json.dumps(img, indent=2)
                 with open(target, 'w') as f:
                     f.write(json_data)
@@ -60,3 +62,4 @@ def convert(source: str, target: str, image_type: ImageTypes = ImageTypes.GRAYSC
     if img is None or cmap is None:
         raise ValueError(f"Conversion failed for {image_type}")
     if cmap != 'spiral' and cmap != "ember": plt.imsave(target, img, cmap=cmap)
+    return 0
